@@ -1,0 +1,844 @@
+/* CSS para la página del estudiante - UNITEC Nicaragua */
+/* Paleta de colores: #0F2854 #1C4D8D #4988C4 #F5F2F2 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #F5F2F2;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(to right, #0F2854, #1C4D8D);
+    color: white;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 12px rgba(15, 40, 84, 0.2);
+    margin-bottom: 30px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    font-size: 2.5rem;
+    background-color: #4988C4;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text h1 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.logo-text p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+.user-avatar {
+    font-size: 2rem;
+    background-color: #4988C4;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-details h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.user-details p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.logout-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Navegación */
+.nav-menu {
+    background-color: rgba(15, 40, 84, 0.9);
+    border-radius: 0 0 10px 10px;
+}
+
+.nav-menu ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-menu li {
+    flex: 1;
+}
+
+.nav-menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 18px 20px;
+    text-align: center;
+    transition: background-color 0.3s;
+    font-weight: 500;
+}
+
+.nav-menu a:hover {
+    background-color: rgba(73, 136, 196, 0.2);
+}
+
+.nav-menu li.active a {
+    background-color: #4988C4;
+    border-bottom: 3px solid #F5F2F2;
+}
+
+.nav-menu i {
+    margin-right: 10px;
+    font-size: 1.1rem;
+}
+
+/* Contenido Principal */
+.main-content {
+    min-height: 600px;
+    margin-bottom: 40px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.section-header {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #1C4D8D;
+}
+
+.section-header h2 {
+    color: #0F2854;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.section-header h2 i {
+    color: #4988C4;
+    margin-right: 10px;
+}
+
+.section-header p {
+    color: #555;
+    font-size: 1.05rem;
+}
+
+/* Tarjetas de Estado */
+.status-container {
+    margin-bottom: 30px;
+}
+
+.status-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #4988C4;
+}
+
+.status-card h3 {
+    color: #0F2854;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.status-indicator.pending {
+    background-color: rgba(255, 193, 7, 0.2);
+    color: #856404;
+}
+
+.status-indicator.pending i {
+    color: #ffc107;
+}
+
+.status-details p {
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.status-details strong {
+    color: #0F2854;
+}
+
+/* Grid de Cursos */
+.courses-container {
+    margin-bottom: 30px;
+}
+
+.courses-container h3 {
+    color: #0F2854;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.course-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-top: 4px solid #1C4D8D;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.course-header {
+    background-color: #F5F2F2;
+    padding: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.course-header h4 {
+    color: #0F2854;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.course-code {
+    display: inline-block;
+    background-color: #1C4D8D;
+    color: white;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.course-info {
+    padding: 20px;
+}
+
+.course-info p {
+    margin-bottom: 10px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.course-info i {
+    color: #4988C4;
+    width: 20px;
+}
+
+.course-status {
+    padding: 0 20px 20px;
+}
+
+.requisite-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.requisite-check i.approved {
+    color: #28a745;
+}
+
+.requisite-check i.pending {
+    color: #ffc107;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.status.approved {
+    background-color: rgba(40, 167, 69, 0.15);
+    color: #155724;
+}
+
+.status.pending {
+    background-color: rgba(255, 193, 7, 0.15);
+    color: #856404;
+}
+
+/* Botones */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-validate {
+    background-color: #4988C4;
+    color: white;
+    margin-top: 15px;
+}
+
+.btn-validate:hover {
+    background-color: #3a78b4;
+}
+
+.btn-next, .btn-view {
+    background-color: #6c757d;
+    color: white;
+    width: 100%;
+    margin-top: 15px;
+    cursor: not-allowed;
+}
+
+.btn-pay {
+    background-color: #28a745;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+.btn-pay:hover {
+    background-color: #218838;
+}
+
+/* Tarjeta de Próximo Paso */
+.next-step-card {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #28a745;
+    margin-top: 30px;
+}
+
+.next-step-card h3 {
+    color: #0F2854;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.next-step-card h3 i {
+    color: #28a745;
+}
+
+.next-step-card p {
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.7;
+}
+
+/* Contenedor de Pago */
+.payment-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 992px) {
+    .payment-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.payment-summary, .payment-process {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.payment-summary h3, .payment-process h3 {
+    color: #0F2854;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+.summary-details {
+    margin-bottom: 30px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-item.total {
+    border-bottom: none;
+    border-top: 2px solid #1C4D8D;
+    margin-top: 10px;
+    padding-top: 15px;
+    font-size: 1.2rem;
+}
+
+.summary-item.total span {
+    color: #0F2854;
+}
+
+/* Métodos de Pago */
+.methods-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+    .methods-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.method-card {
+    background-color: #F5F2F2;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.method-card:hover {
+    background-color: #e8e8e8;
+}
+
+.method-card.selected {
+    border-color: #4988C4;
+    background-color: rgba(73, 136, 196, 0.1);
+}
+
+.method-icon {
+    font-size: 1.8rem;
+    color: #1C4D8D;
+}
+
+.method-info h5 {
+    color: #0F2854;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+
+.method-info p {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.method-select {
+    margin-left: auto;
+    color: #28a745;
+    font-size: 1.2rem;
+}
+
+/* Formulario de Pago */
+.payment-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #0F2854;
+    font-weight: 600;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #4988C4;
+    outline: none;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.input-with-icon input {
+    padding-left: 45px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.payment-note {
+    background-color: rgba(73, 136, 196, 0.1);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+}
+
+.payment-note i {
+    color: #1C4D8D;
+    font-size: 1.2rem;
+    margin-top: 3px;
+}
+
+.payment-note p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* Estado de Pago */
+.payment-status {
+    margin-top: 30px;
+}
+
+.status-waiting {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-radius: 8px;
+    padding: 25px;
+    text-align: center;
+    border: 1px dashed #ffc107;
+}
+
+.status-waiting i {
+    font-size: 2.5rem;
+    color: #ffc107;
+    margin-bottom: 15px;
+}
+
+.status-waiting h4 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.status-waiting p {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+.status-waiting p strong {
+    color: #0F2854;
+}
+
+/* Aviso de Clases */
+.classes-notice {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.notice-icon {
+    font-size: 3rem;
+    color: #4988C4;
+}
+
+.notice-content h3 {
+    color: #0F2854;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.notice-content p {
+    color: #666;
+    line-height: 1.7;
+}
+
+/* Tabla de Horario */
+.schedule-preview {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px;
+}
+
+.schedule-preview h3 {
+    color: #0F2854;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+}
+
+.schedule-table {
+    display: grid;
+    grid-template-columns: 120px repeat(5, 1fr);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.schedule-header {
+    display: contents;
+}
+
+.schedule-header > div {
+    background-color: #1C4D8D;
+    color: white;
+    font-weight: 600;
+    padding: 15px;
+    text-align: center;
+}
+
+.schedule-row {
+    display: contents;
+}
+
+.time-col, .day-col {
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    border-right: 1px solid #e0e0e0;
+    min-height: 100px;
+}
+
+.time-col {
+    background-color: #F5F2F2;
+    font-weight: 600;
+    color: #0F2854;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-col.empty {
+    background-color: #f9f9f9;
+}
+
+.class-slot {
+    background-color: rgba(73, 136, 196, 0.1);
+    border-radius: 6px;
+    padding: 12px;
+    border-left: 4px solid #4988C4;
+    height: 100%;
+}
+
+.class-slot h5 {
+    color: #0F2854;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.class-slot p {
+    color: #555;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.class-slot i {
+    color: #4988C4;
+    width: 16px;
+}
+
+/* Footer */
+.footer {
+    background-color: #0F2854;
+    color: white;
+    padding: 30px 0;
+    border-radius: 10px 10px 0 0;
+    margin-top: 50px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.footer-logo i {
+    color: #4988C4;
+    font-size: 1.8rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #ccc;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-copy p {
+    color: #aaa;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .user-info {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .nav-menu ul {
+        flex-direction: column;
+    }
+    
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .schedule-table {
+        grid-template-columns: 100px repeat(5, 1fr);
+        overflow-x: auto;
+    }
+    
+    .classes-notice {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

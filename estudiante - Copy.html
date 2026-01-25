@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Estudiante - UNITEC Nicaragua</title>
+    <link rel="stylesheet" href="estudiante.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>UNITEC</h1>
+                        <p>Universidad Tecnológica</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3>Juan Pérez Rodríguez</h3>
+                        <p>ID: UNI20230045 | Ingeniería en Sistemas</p>
+                        <p>Cuatrimestre 8 | Promedio: 82.5</p>
+                    </div>
+                    <button class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><a href="#preinscripcion"><i class="fas fa-clipboard-list"></i> Preinscripción</a></li>
+                    <li><a href="#pago"><i class="fas fa-credit-card"></i> Pago Matrícula</a></li>
+                    <li><a href="#clases"><i class="fas fa-calendar-alt"></i> Mis Clases</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sección de Preinscripción -->
+            <section id="preinscripcion" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Preinscripción de Clases</h2>
+                    <p>Revisa las clases que deberías llevar según tu pensum y valida si cumples con los requisitos</p>
+                </div>
+                
+                <div class="status-container">
+                    <div class="status-card">
+                        <h3>Estado de Preinscripción</h3>
+                        <div class="status-indicator pending">
+                            <i class="fas fa-clock"></i>
+                            <span>Pendiente de Validación</span>
+                        </div>
+                        <div class="status-details">
+                            <p><strong>Pensum:</strong> Ingeniería en Sistemas - Cuatrimestre 8</p>
+                            <p><strong>Clases sugeridas:</strong> 4 materias (15 créditos)</p>
+                            <p><strong>Promedio requerido:</strong> 70+ (Tu promedio: 82.5 ✓)</p>
+                        </div>
+                        <button class="btn btn-validate">
+                            <i class="fas fa-sync-alt"></i> Validar Notas y Requisitos
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="courses-container">
+                    <h3>Clases Sugeridas según Pensum</h3>
+                    <div class="courses-grid">
+                        <!-- Curso 1 -->
+                        <div class="course-card">
+                            <div class="course-header">
+                                <h4>Programación Web Avanzada</h4>
+                                <span class="course-code">SIS-801</span>
+                            </div>
+                            <div class="course-info">
+                                <p><i class="fas fa-credit-card"></i> Créditos: 4</p>
+                                <p><i class="fas fa-book"></i> Modalidad: Presencial</p>
+                                <p><i class="fas fa-clock"></i> Horas semanales: 6</p>
+                            </div>
+                            <div class="course-status">
+                                <div class="requisite-check">
+                                    <i class="fas fa-check-circle approved"></i>
+                                    <span>Requisito: Programación Web (Aprobado)</span>
+                                </div>
+                                <div class="status approved">
+                                    <i class="fas fa-check"></i> Apto para continuar
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Curso 2 -->
+                        <div class="course-card">
+                            <div class="course-header">
+                                <h4>Bases de Datos II</h4>
+                                <span class="course-code">SIS-802</span>
+                            </div>
+                            <div class="course-info">
+                                <p><i class="fas fa-credit-card"></i> Créditos: 4</p>
+                                <p><i class="fas fa-book"></i> Modalidad: Virtual</p>
+                                <p><i class="fas fa-clock"></i> Horas semanales: 6</p>
+                            </div>
+                            <div class="course-status">
+                                <div class="requisite-check">
+                                    <i class="fas fa-check-circle approved"></i>
+                                    <span>Requisito: Bases de Datos I (Aprobado)</span>
+                                </div>
+                                <div class="status approved">
+                                    <i class="fas fa-check"></i> Apto para continuar
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Curso 3 -->
+                        <div class="course-card">
+                            <div class="course-header">
+                                <h4>Inteligencia Artificial</h4>
+                                <span class="course-code">SIS-803</span>
+                            </div>
+                            <div class="course-info">
+                                <p><i class="fas fa-credit-card"></i> Créditos: 3</p>
+                                <p><i class="fas fa-book"></i> Modalidad: Presencial</p>
+                                <p><i class="fas fa-clock"></i> Horas semanales: 4</p>
+                            </div>
+                            <div class="course-status">
+                                <div class="requisite-check">
+                                    <i class="fas fa-exclamation-circle pending"></i>
+                                    <span>Requisito: Algoritmos Avanzados (En progreso)</span>
+                                </div>
+                                <div class="status pending">
+                                    <i class="fas fa-clock"></i> Pendiente de aprobación
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Curso 4 -->
+                        <div class="course-card">
+                            <div class="course-header">
+                                <h4>Redes de Computadoras</h4>
+                                <span class="course-code">SIS-804</span>
+                            </div>
+                            <div class="course-info">
+                                <p><i class="fas fa-credit-card"></i> Créditos: 4</p>
+                                <p><i class="fas fa-book"></i> Modalidad: Híbrida</p>
+                                <p><i class="fas fa-clock"></i> Horas semanales: 6</p>
+                            </div>
+                            <div class="course-status">
+                                <div class="requisite-check">
+                                    <i class="fas fa-check-circle approved"></i>
+                                    <span>Requisito: Comunicación de Datos (Aprobado)</span>
+                                </div>
+                                <div class="status approved">
+                                    <i class="fas fa-check"></i> Apto para continuar
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-step-card">
+                    <h3><i class="fas fa-arrow-right"></i> Próximo Paso</h3>
+                    <p>Una vez confirmado que eres apto para continuar al siguiente cuatrimestre, podrás proceder al pago de la matrícula.</p>
+                    <button class="btn btn-next" disabled>
+                        <i class="fas fa-lock"></i> Continuar al Pago (Habilitar después de validación)
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Sección de Pago -->
+            <section id="pago" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-credit-card"></i> Pago de Matrícula</h2>
+                    <p>Proceso de pago de matrícula para completar tu inscripción</p>
+                </div>
+                
+                <div class="payment-container">
+                    <div class="payment-summary">
+                        <h3>Resumen de Matrícula</h3>
+                        <div class="summary-details">
+                            <div class="summary-item">
+                                <span>Matrícula Cuatrimestral</span>
+                                <span>C$ 2,500.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>4 Clases (15 créditos)</span>
+                                <span>C$ 6,000.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Seguro Estudiantil</span>
+                                <span>C$ 350.00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Laboratorios</span>
+                                <span>C$ 500.00</span>
+                            </div>
+                            <div class="summary-item total">
+                                <span><strong>Total a Pagar</strong></span>
+                                <span><strong>C$ 9,350.00</strong></span>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-methods">
+                            <h4>Métodos de Pago Disponibles</h4>
+                            <div class="methods-grid">
+                                <div class="method-card selected">
+                                    <div class="method-icon">
+                                        <i class="fas fa-laptop"></i>
+                                    </div>
+                                    <div class="method-info">
+                                        <h5>Pago en Línea (Beta)</h5>
+                                        <p>Tarjeta de crédito/débito</p>
+                                    </div>
+                                    <div class="method-select">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                </div>
+                                
+                                <div class="method-card">
+                                    <div class="method-icon">
+                                        <i class="fas fa-file-invoice-dollar"></i>
+                                    </div>
+                                    <div class="method-info">
+                                        <h5>Voucher de Pago</h5>
+                                        <p>Descargar e imprimir voucher</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-process">
+                        <h3>Proceso de Pago en Línea</h3>
+                        
+                        <div class="payment-form">
+                            <div class="form-group">
+                                <label for="card-number">Número de Tarjeta</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="expiry-date">Fecha de Expiración</label>
+                                    <input type="text" id="expiry-date" placeholder="MM/AA">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvv">CVV</label>
+                                    <input type="text" id="cvv" placeholder="123">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="card-name">Nombre en la Tarjeta</label>
+                                <input type="text" id="card-name" placeholder="JUAN P PEREZ RODRIGUEZ">
+                            </div>
+                            
+                            <button class="btn btn-pay">
+                                <i class="fas fa-lock"></i> Pagar C$ 9,350.00
+                            </button>
+                            
+                            <div class="payment-note">
+                                <i class="fas fa-info-circle"></i>
+                                <p>Después del pago exitoso, recibirás un comprobante en PDF. La inscripción se enviará automáticamente al departamento administrativo para su confirmación.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-status">
+                            <div class="status-waiting">
+                                <i class="fas fa-hourglass-half"></i>
+                                <h4>Esperando Confirmación</h4>
+                                <p>Una vez procesado el pago, la inscripción se mandará a la parte administrativa para confirmar mayores detalles.</p>
+                                <p><strong>Esperar confirmación de la universidad.</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Mis Clases -->
+            <section id="clases" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Mis Clases Inscritas</h2>
+                    <p>Visualiza tu horario de clases, profesores y aulas asignadas</p>
+                </div>
+                
+                <div class="classes-notice">
+                    <div class="notice-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="notice-content">
+                        <h3>Inscripción en Proceso</h3>
+                        <p>Tu inscripción está siendo procesada por el departamento administrativo. Una vez finalizado el proceso, podrás visualizar tus clases aquí.</p>
+                    </div>
+                    <button class="btn btn-view" disabled>
+                        <i class="fas fa-eye"></i> Ver Mis Clases (Habilitar después de aprobación)
+                    </button>
+                </div>
+                
+                <div class="schedule-preview">
+                    <h3>Vista Previa del Horario (Ejemplo)</h3>
+                    
+                    <div class="schedule-table">
+                        <div class="schedule-header">
+                            <div class="time-col">Hora</div>
+                            <div class="day-col">Lunes</div>
+                            <div class="day-col">Martes</div>
+                            <div class="day-col">Miércoles</div>
+                            <div class="day-col">Jueves</div>
+                            <div class="day-col">Viernes</div>
+                        </div>
+                        
+                        <div class="schedule-row">
+                            <div class="time-col">8:00 AM - 10:00 AM</div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Programación Web Avanzada</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. María González</p>
+                                    <p><i class="fas fa-door-open"></i> Aula 304</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-801</p>
+                                </div>
+                            </div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Programación Web Avanzada</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. María González</p>
+                                    <p><i class="fas fa-door-open"></i> Aula 304</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-801</p>
+                                </div>
+                            </div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col empty"></div>
+                        </div>
+                        
+                        <div class="schedule-row">
+                            <div class="time-col">10:00 AM - 12:00 PM</div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Bases de Datos II</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. Carlos Ruiz</p>
+                                    <p><i class="fas fa-laptop"></i> Virtual</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-802</p>
+                                </div>
+                            </div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Bases de Datos II</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. Carlos Ruiz</p>
+                                    <p><i class="fas fa-laptop"></i> Virtual</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-802</p>
+                                </div>
+                            </div>
+                            <div class="day-col empty"></div>
+                        </div>
+                        
+                        <div class="schedule-row">
+                            <div class="time-col">2:00 PM - 4:00 PM</div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Redes de Computadoras</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. Roberto Silva</p>
+                                    <p><i class="fas fa-door-open"></i> Lab. Redes 2</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-804</p>
+                                </div>
+                            </div>
+                            <div class="day-col empty"></div>
+                            <div class="day-col">
+                                <div class="class-slot">
+                                    <h5>Redes de Computadoras</h5>
+                                    <p><i class="fas fa-user-graduate"></i> Prof. Roberto Silva</p>
+                                    <p><i class="fas fa-door-open"></i> Lab. Redes 2</p>
+                                    <p><i class="fas fa-hashtag"></i> SIS-804</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-university"></i>
+                    <span>UNITEC Nicaragua</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-question-circle"></i> Ayuda</a>
+                    <a href="#"><i class="fas fa-phone"></i> Contacto</a>
+                    <a href="admin.html"><i class="fas fa-user-shield"></i> Panel Administrativo</a>
+                </div>
+                <div class="footer-copy">
+                    <p>© 2023 Universidad Tecnológica UNITEC - Sistema de Inscripción de Clases</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Navegación entre secciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remover clase active de todos los enlaces y secciones
+                    navLinks.forEach(item => item.parentElement.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Agregar clase active al enlace clickeado
+                    this.parentElement.classList.add('active');
+                    
+                    // Mostrar la sección correspondiente
+                    const targetId = this.getAttribute('href');
+                    document.querySelector(targetId).classList.add('active');
+                });
+            });
+            
+            // Simulación de cambio de método de pago
+            const methodCards = document.querySelectorAll('.method-card');
+            methodCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    methodCards.forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo - UNITEC Nicaragua</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>UNITEC ADMIN</h1>
+                        <p>Panel Administrativo - Inscripciones</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3>Administrador del Sistema</h3>
+                        <p>ID: ADMIN-001 | Departamento de Registro</p>
+                        <p>Último acceso: Hoy, 10:45 AM</p>
+                    </div>
+                    <button class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><a href="#config"><i class="fas fa-cog"></i> Configuración</a></li>
+                    <li><a href="#estudiantes"><i class="fas fa-users"></i> Estudiantes</a></li>
+                    <li><a href="#pagos"><i class="fas fa-money-check-alt"></i> Confirmar Pagos</a></li>
+                    <li><a href="#horarios"><i class="fas fa-calendar-plus"></i> Horarios</a></li>
+                    <li><a href="estudiante.html"><i class="fas fa-user-graduate"></i> Vista Estudiante</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sección de Configuración -->
+            <section id="config" class="content-section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-cog"></i> Configuración del Proceso de Inscripción</h2>
+                    <p>Configura fechas, horarios y parámetros para el proceso de inscripción</p>
+                </div>
+                
+                <div class="config-grid">
+                    <div class="config-card">
+                        <div class="config-card-header">
+                            <h3><i class="fas fa-calendar-day"></i> Fechas y Horarios de Inscripción</h3>
+                        </div>
+                        <div class="config-card-body">
+                            <div class="form-group">
+                                <label for="start-date">Fecha de Inicio</label>
+                                <input type="date" id="start-date" value="2023-08-01">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="end-date">Fecha de Cierre</label>
+                                <input type="date" id="end-date" value="2023-08-15">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="time-slot">Horario de Inscripción</label>
+                                <select id="time-slot">
+                                    <option>8:00 AM - 5:00 PM (Horario normal)</option>
+                                    <option>7:00 AM - 8:00 PM (Horario extendido)</option>
+                                    <option selected>24 horas (Inscripción continua)</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-save">
+                                <i class="fas fa-save"></i> Guardar Configuración
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="config-card">
+                        <div class="config-card-header">
+                            <h3><i class="fas fa-toggle-on"></i> Habilitar/Deshabilitar Procesos</h3>
+                        </div>
+                        <div class="config-card-body">
+                            <div class="toggle-list">
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Preinscripción</h4>
+                                        <p>Permitir a estudiantes validar sus clases según pensum</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Pago en Línea (Beta)</h4>
+                                        <p>Habilitar pagos con tarjeta de crédito/débito</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Inscripción de Clases</h4>
+                                        <p>Permitir inscripción automática después de pago</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                                
+                                <div class="toggle-item">
+                                    <div class="toggle-info">
+                                        <h4>Visualización de Horarios</h4>
+                                        <p>Mostrar horarios a estudiantes después de inscripción</p>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="toggle-buttons">
+                                <button class="btn btn-enable">
+                                    <i class="fas fa-play-circle"></i> Habilitar Todas las Inscripciones
+                                </button>
+                                <button class="btn btn-disable">
+                                    <i class="fas fa-stop-circle"></i> Detener Inscripciones
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="config-card full-width">
+                        <div class="config-card-header">
+                            <h3><i class="fas fa-bullhorn"></i> Anuncios y Comunicados</h3>
+                        </div>
+                        <div class="config-card-body">
+                            <div class="form-group">
+                                <label for="announcement-title">Título del Comunicado</label>
+                                <input type="text" id="announcement-title" placeholder="Ej: Cambios en modalidad de clases">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="announcement-content">Contenido del Comunicado</label>
+                                <textarea id="announcement-content" rows="4" placeholder="Ej: Las clases de Programación Web Avanzada cambiarán a modalidad híbrida a partir del próximo cuatrimestre..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="announcement-type">Tipo de Aviso</label>
+                                <select id="announcement-type">
+                                    <option>Información general</option>
+                                    <option>Cambio de modalidad</option>
+                                    <option>Cambio de horario</option>
+                                    <option>Clase como tutoría</option>
+                                    <option>Recordatorio de pago</option>
+                                </select>
+                            </div>
+                            
+                            <button class="btn btn-send">
+                                <i class="fas fa-paper-plane"></i> Publicar Comunicado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Estudiantes -->
+            <section id="estudiantes" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-users"></i> Gestión de Estudiantes</h2>
+                    <p>Revisa y gestiona las preinscripciones de los estudiantes</p>
+                </div>
+                
+                <div class="filters-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Buscar estudiante por nombre o ID...">
+                    </div>
+                    
+                    <div class="filter-options">
+                        <select>
+                            <option>Todos los estados</option>
+                            <option>Preinscripción pendiente</option>
+                            <option>Preinscripción validada</option>
+                            <option>Pago pendiente</option>
+                            <option>Pago confirmado</option>
+                            <option>Inscripción completada</option>
+                        </select>
+                        
+                        <select>
+                            <option>Todas las carreras</option>
+                            <option>Ingeniería en Sistemas</option>
+                            <option>Administración de Empresas</option>
+                            <option>Derecho</option>
+                            <option>Psicología</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="students-table-container">
+                    <table class="students-table">
+                        <thead>
+                            <tr>
+                                <th>ID Estudiante</th>
+                                <th>Nombre</th>
+                                <th>Carrera</th>
+                                <th>Clases según Pensum</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>UNI20230045</td>
+                                <td>Juan Pérez Rodríguez</td>
+                                <td>Ingeniería en Sistemas</td>
+                                <td>4 clases (15 créditos)</td>
+                                <td><span class="status-badge pending">Preinscripción pendiente</span></td>
+                                <td>
+                                    <button class="btn-action view-btn" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action validate-btn" title="Validar preinscripción">
+                                        <i class="fas fa-check"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>UNI20230122</td>
+                                <td>María González López</td>
+                                <td>Administración de Empresas</td>
+                                <td>5 clases (18 créditos)</td>
+                                <td><span class="status-badge validated">Preinscripción validada</span></td>
+                                <td>
+                                    <button class="btn-action view-btn" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action edit-btn" title="Editar">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>UNI20229876</td>
+                                <td>Carlos Ruiz Martínez</td>
+                                <td>Derecho</td>
+                                <td>4 clases (16 créditos)</td>
+                                <td><span class="status-badge payment-pending">Pago pendiente</span></td>
+                                <td>
+                                    <button class="btn-action view-btn" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action remind-btn" title="Enviar recordatorio">
+                                        <i class="fas fa-bell"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>UNI20230234</td>
+                                <td>Ana Silva Contreras</td>
+                                <td>Psicología</td>
+                                <td>5 clases (20 créditos)</td>
+                                <td><span class="status-badge payment-confirmed">Pago confirmado</span></td>
+                                <td>
+                                    <button class="btn-action view-btn" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action schedule-btn" title="Asignar horario">
+                                        <i class="fas fa-calendar-plus"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            
+                            <tr>
+                                <td>UNI20230098</td>
+                                <td>Roberto Díaz Ortega</td>
+                                <td>Ingeniería en Sistemas</td>
+                                <td>4 clases (15 créditos)</td>
+                                <td><span class="status-badge completed">Inscripción completada</span></td>
+                                <td>
+                                    <button class="btn-action view-btn" title="Ver detalles">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action schedule-btn" title="Ver horario">
+                                        <i class="fas fa-calendar-alt"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-info">
+                    <p>Mostrando 5 de 248 estudiantes</p>
+                    <div class="pagination">
+                        <button class="pagination-btn disabled"><i class="fas fa-chevron-left"></i></button>
+                        <button class="pagination-btn active">1</button>
+                        <button class="pagination-btn">2</button>
+                        <button class="pagination-btn">3</button>
+                        <button class="pagination-btn">...</button>
+                        <button class="pagination-btn">10</button>
+                        <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Confirmar Pagos -->
+            <section id="pagos" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-money-check-alt"></i> Confirmación de Pagos</h2>
+                    <p>Confirma los pagos realizados por los estudiantes para proceder con la inscripción</p>
+                </div>
+                
+                <div class="payments-container">
+                    <div class="payments-summary">
+                        <h3>Resumen de Pagos</h3>
+                        <div class="summary-cards">
+                            <div class="summary-card">
+                                <div class="summary-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <h4>Pendientes</h4>
+                                    <p class="summary-count">48</p>
+                                    <p class="summary-amount">C$ 420,350.00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon confirmed">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <h4>Confirmados</h4>
+                                    <p class="summary-count">156</p>
+                                    <p class="summary-amount">C$ 1,245,800.00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon online">
+                                    <i class="fas fa-laptop"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <h4>En Línea (Beta)</h4>
+                                    <p class="summary-count">32</p>
+                                    <p class="summary-amount">C$ 289,600.00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="summary-card">
+                                <div class="summary-icon voucher">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                </div>
+                                <div class="summary-info">
+                                    <h4>Vouchers</h4>
+                                    <p class="summary-count">124</p>
+                                    <p class="summary-amount">C$ 956,200.00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payments-list">
+                        <h3>Pagos Pendientes de Confirmación</h3>
+                        
+                        <div class="payment-item">
+                            <div class="payment-details">
+                                <div class="payment-id">
+                                    <h4>Pago #PAG2023080045</h4>
+                                    <p>ID Estudiante: UNI20230045</p>
+                                </div>
+                                <div class="payment-info">
+                                    <p><strong>Estudiante:</strong> Juan Pérez Rodríguez</p>
+                                    <p><strong>Carrera:</strong> Ingeniería en Sistemas</p>
+                                    <p><strong>Método:</strong> Pago en Línea (Beta)</p>
+                                </div>
+                                <div class="payment-amount">
+                                    <h4>C$ 9,350.00</h4>
+                                    <p>Fecha: 01/08/2023 10:30 AM</p>
+                                </div>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="btn btn-confirm">
+                                    <i class="fas fa-check"></i> Confirmar Pago
+                                </button>
+                                <button class="btn btn-reject">
+                                    <i class="fas fa-times"></i> Rechazar
+                                </button>
+                                <button class="btn btn-view-voucher">
+                                    <i class="fas fa-file-pdf"></i> Ver Comprobante
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-item">
+                            <div class="payment-details">
+                                <div class="payment-id">
+                                    <h4>Pago #PAG2023080122</h4>
+                                    <p>ID Estudiante: UNI20230122</p>
+                                </div>
+                                <div class="payment-info">
+                                    <p><strong>Estudiante:</strong> María González López</p>
+                                    <p><strong>Carrera:</strong> Administración de Empresas</p>
+                                    <p><strong>Método:</strong> Voucher de Pago</p>
+                                </div>
+                                <div class="payment-amount">
+                                    <h4>C$ 10,250.00</h4>
+                                    <p>Fecha: 31/07/2023 02:15 PM</p>
+                                </div>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="btn btn-confirm">
+                                    <i class="fas fa-check"></i> Confirmar Pago
+                                </button>
+                                <button class="btn btn-reject">
+                                    <i class="fas fa-times"></i> Rechazar
+                                </button>
+                                <button class="btn btn-view-voucher">
+                                    <i class="fas fa-file-pdf"></i> Ver Voucher
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="payment-item">
+                            <div class="payment-details">
+                                <div class="payment-id">
+                                    <h4>Pago #PAG2023080098</h4>
+                                    <p>ID Estudiante: UNI20230098</p>
+                                </div>
+                                <div class="payment-info">
+                                    <p><strong>Estudiante:</strong> Roberto Díaz Ortega</p>
+                                    <p><strong>Carrera:</strong> Ingeniería en Sistemas</p>
+                                    <p><strong>Método:</strong> Pago en Línea (Beta)</p>
+                                </div>
+                                <div class="payment-amount">
+                                    <h4>C$ 9,350.00</h4>
+                                    <p>Fecha: 30/07/2023 09:45 AM</p>
+                                </div>
+                            </div>
+                            <div class="payment-actions">
+                                <button class="btn btn-confirm">
+                                    <i class="fas fa-check"></i> Confirmar Pago
+                                </button>
+                                <button class="btn btn-reject">
+                                    <i class="fas fa-times"></i> Rechazar
+                                </button>
+                                <button class="btn btn-view-voucher">
+                                    <i class="fas fa-file-pdf"></i> Ver Comprobante
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="confirmation-note">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Una vez confirmado el pago, el estudiante será notificado y el sistema procederá automáticamente con la inscripción de clases según el pensum validado.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Sección de Horarios -->
+            <section id="horarios" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-plus"></i> Gestión de Horarios</h2>
+                    <p>Asigna horarios, aulas y profesores a las clases</p>
+                </div>
+                
+                <div class="schedule-management">
+                    <div class="schedule-controls">
+                        <div class="control-group">
+                            <h3><i class="fas fa-filter"></i> Filtros</h3>
+                            <div class="filter-options">
+                                <select>
+                                    <option>Todas las carreras</option>
+                                    <option>Ingeniería en Sistemas</option>
+                                    <option>Administración de Empresas</option>
+                                    <option>Derecho</option>
+                                    <option>Psicología</option>
+                                </select>
+                                
+                                <select>
+                                    <option>Todos los cuatrimestres</option>
+                                    <option>Cuatrimestre 1</option>
+                                    <option>Cuatrimestre 2</option>
+                                    <option>Cuatrimestre 3</option>
+                                    <option>Cuatrimestre 4</option>
+                                    <option>Cuatrimestre 5</option>
+                                    <option>Cuatrimestre 6</option>
+                                    <option>Cuatrimestre 7</option>
+                                    <option>Cuatrimestre 8</option>
+                                </select>
+                                
+                                <select>
+                                    <option>Todas las modalidades</option>
+                                    <option>Presencial</option>
+                                    <option>Virtual</option>
+                                    <option>Híbrida</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="control-group">
+                            <h3><i class="fas fa-plus-circle"></i> Acciones Rápidas</h3>
+                            <div class="action-buttons">
+                                <button class="btn btn-import">
+                                    <i class="fas fa-file-import"></i> Importar Horarios
+                                </button>
+                                <button class="btn btn-export">
+                                    <i class="fas fa-file-export"></i> Exportar a Excel
+                                </button>
+                                <button class="btn btn-generate">
+                                    <i class="fas fa-magic"></i> Generar Automáticamente
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-editor">
+                        <h3>Editor de Horarios</h3>
+                        <div class="editor-container">
+                            <div class="class-list">
+                                <h4>Clases por Asignar</h4>
+                                <div class="class-item">
+                                    <div class="class-info">
+                                        <h5>Programación Web Avanzada</h5>
+                                        <p><i class="fas fa-hashtag"></i> SIS-801 | <i class="fas fa-user-graduate"></i> 45 estudiantes</p>
+                                    </div>
+                                    <button class="btn btn-assign">
+                                        <i class="fas fa-calendar-plus"></i> Asignar
+                                    </button>
+                                </div>
+                                
+                                <div class="class-item">
+                                    <div class="class-info">
+                                        <h5>Bases de Datos II</h5>
+                                        <p><i class="fas fa-hashtag"></i> SIS-802 | <i class="fas fa-user-graduate"></i> 38 estudiantes</p>
+                                    </div>
+                                    <button class="btn btn-assign">
+                                        <i class="fas fa-calendar-plus"></i> Asignar
+                                    </button>
+                                </div>
+                                
+                                <div class="class-item">
+                                    <div class="class-info">
+                                        <h5>Inteligencia Artificial</h5>
+                                        <p><i class="fas fa-hashtag"></i> SIS-803 | <i class="fas fa-user-graduate"></i> 32 estudiantes</p>
+                                    </div>
+                                    <button class="btn btn-assign">
+                                        <i class="fas fa-calendar-plus"></i> Asignar
+                                    </button>
+                                </div>
+                                
+                                <div class="class-item">
+                                    <div class="class-info">
+                                        <h5>Redes de Computadoras</h5>
+                                        <p><i class="fas fa-hashtag"></i> SIS-804 | <i class="fas fa-user-graduate"></i> 40 estudiantes</p>
+                                    </div>
+                                    <button class="btn btn-assign">
+                                        <i class="fas fa-calendar-plus"></i> Asignar
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="schedule-assignment">
+                                <h4>Asignar Horario - Programación Web Avanzada (SIS-801)</h4>
+                                <div class="assignment-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="professor">Profesor</label>
+                                            <select id="professor">
+                                                <option>Seleccionar profesor...</option>
+                                                <option>María González</option>
+                                                <option>Carlos Ruiz</option>
+                                                <option>Roberto Silva</option>
+                                                <option>Ana Mendoza</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="classroom">Aula/Laboratorio</label>
+                                            <select id="classroom">
+                                                <option>Seleccionar aula...</option>
+                                                <option>Aula 304</option>
+                                                <option>Aula 305</option>
+                                                <option>Lab. Sistemas 1</option>
+                                                <option>Lab. Sistemas 2</option>
+                                                <option>Virtual (Zoom/Teams)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="day">Día de la semana</label>
+                                            <select id="day">
+                                                <option>Lunes</option>
+                                                <option>Martes</option>
+                                                <option>Miércoles</option>
+                                                <option>Jueves</option>
+                                                <option>Viernes</option>
+                                                <option>Sábado</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="start-time">Hora de inicio</label>
+                                            <select id="start-time">
+                                                <option>7:00 AM</option>
+                                                <option>8:00 AM</option>
+                                                <option>9:00 AM</option>
+                                                <option>10:00 AM</option>
+                                                <option>2:00 PM</option>
+                                                <option>3:00 PM</option>
+                                                <option>4:00 PM</option>
+                                                <option>5:00 PM</option>
+                                                <option>6:00 PM</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="end-time">Hora de fin</label>
+                                            <select id="end-time">
+                                                <option>8:00 AM</option>
+                                                <option>9:00 AM</option>
+                                                <option>10:00 AM</option>
+                                                <option>11:00 AM</option>
+                                                <option>3:00 PM</option>
+                                                <option>4:00 PM</option>
+                                                <option>5:00 PM</option>
+                                                <option>6:00 PM</option>
+                                                <option>7:00 PM</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="modalidad">Modalidad Especial</label>
+                                        <select id="modalidad">
+                                            <option>Normal (según pensum)</option>
+                                            <option>Cambio a modalidad virtual</option>
+                                            <option>Cambio a modalidad presencial</option>
+                                            <option>Clase como tutoría</option>
+                                            <option>Solo virtual/presencial específico</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="notes">Notas/Comentarios</label>
+                                        <textarea id="notes" rows="3" placeholder="Ej: Esta clase se impartirá de forma híbrida, con sesiones presenciales los lunes y virtuales los miércoles..."></textarea>
+                                    </div>
+                                    
+                                    <div class="form-buttons">
+                                        <button class="btn btn-save">
+                                            <i class="fas fa-save"></i> Guardar Horario
+                                        </button>
+                                        <button class="btn btn-publish">
+                                            <i class="fas fa-paper-plane"></i> Publicar para Estudiantes
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-university"></i>
+                    <span>UNITEC Nicaragua - Panel Administrativo</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-chart-line"></i> Reportes</a>
+                    <a href="#"><i class="fas fa-history"></i> Historial</a>
+                    <a href="estudiante.html"><i class="fas fa-exchange-alt"></i> Cambiar a Vista Estudiante</a>
+                </div>
+                <div class="footer-copy">
+                    <p>© 2023 Universidad Tecnológica UNITEC - Sistema de Inscripción de Clases v2.1</p>
+                    <p class="footer-stats">248 estudiantes | 156 pagos confirmados | 45 clases asignadas</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script>
+        // Navegación entre secciones
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            const sections = document.querySelectorAll('.content-section');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if(this.getAttribute('href').startsWith('#')) {
+                        e.preventDefault();
+                        
+                        // Remover clase active de todos los enlaces y secciones
+                        navLinks.forEach(item => item.parentElement.classList.remove('active'));
+                        sections.forEach(section => section.classList.remove('active'));
+                        
+                        // Agregar clase active al enlace clickeado
+                        this.parentElement.classList.add('active');
+                        
+                        // Mostrar la sección correspondiente
+                        const targetId = this.getAttribute('href');
+                        document.querySelector(targetId).classList.add('active');
+                    }
+                });
+            });
+            
+            // Toggle switches
+            const toggleSwitches = document.querySelectorAll('.toggle-switch input');
+            toggleSwitches.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const parentCard = this.closest('.config-card');
+                    if(this.checked) {
+                        console.log('Habilitado: ' + this.parentElement.previousElementSibling.querySelector('h4').textContent);
+                    } else {
+                        console.log('Deshabilitado: ' + this.parentElement.previousElementSibling.querySelector('h4').textContent);
+                    }
+                });
+            });
+            
+            // Botones de acción en tabla de estudiantes
+            const actionButtons = document.querySelectorAll('.btn-action');
+            actionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const action = this.classList.contains('view-btn') ? 'Ver' : 
+                                  this.classList.contains('validate-btn') ? 'Validar' :
+                                  this.classList.contains('edit-btn') ? 'Editar' :
+                                  this.classList.contains('remind-btn') ? 'Recordatorio' :
+                                  this.classList.contains('schedule-btn') ? 'Horario' : 'Acción';
+                    
+                    const studentRow = this.closest('tr');
+                    const studentId = studentRow.querySelector('td:first-child').textContent;
+                    const studentName = studentRow.querySelector('td:nth-child(2)').textContent;
+                    
+                    console.log(`${action} - Estudiante: ${studentName} (${studentId})`);
+                    alert(`Acción: ${action}\nEstudiante: ${studentName}\nID: ${studentId}`);
+                });
+            });
+            
+            // Botones de confirmación de pago
+            const confirmButtons = document.querySelectorAll('.btn-confirm');
+            const rejectButtons = document.querySelectorAll('.btn-reject');
+            
+            confirmButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const paymentItem = this.closest('.payment-item');
+                    const paymentId = paymentItem.querySelector('.payment-id h4').textContent;
+                    const studentName = paymentItem.querySelector('.payment-info p:first-child strong').nextSibling.textContent.trim();
+                    
+                    console.log(`Pago confirmado: ${paymentId} - ${studentName}`);
+                    alert(`Pago confirmado:\n${paymentId}\nEstudiante: ${studentName}`);
+                });
+            });
+            
+            rejectButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const paymentItem = this.closest('.payment-item');
+                    const paymentId = paymentItem.querySelector('.payment-id h4').textContent;
+                    
+                    console.log(`Pago rechazado: ${paymentId}`);
+                    alert(`Pago rechazado:\n${paymentId}\nSe notificará al estudiante.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
