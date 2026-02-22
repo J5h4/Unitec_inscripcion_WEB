@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Inscripción UNITEC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left Side - University Info -->
+        <div class="login-left">
+            <div class="university-logo">
+                <img src="images/logo.jpg" alt="Logo UNITEC Nicaragua">
+                <h1>UNITEC Nicaragua</h1>
+                <p>Sistema de Inscripción de Clases</p>
+            </div>
+            <div class="features-list">
+                <div class="feature-item">
+                    <i class="fas fa-clipboard-check"></i>
+                    <div>
+                        <h3>Preinscripción Automática</h3>
+                        <p>Valida tu pensum y requisitos académicos</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <h3>Pago en Línea</h3>
+                        <p>Paga tu matrícula de forma segura</p>
+                    </div>
+                </div>
+                
+                <div class="feature-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>
+                        <h3>Horarios Digitales</h3>
+                        <p>Visualiza tus clases y profesores</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Login Forms -->
+        <div class="login-right">
+            <div class="login-tabs">
+                <div class="login-tab active" onclick="switchTab('estudiante')">
+                    <i class="fas fa-user-graduate"></i> Estudiante
+                </div>
+                <div class="login-tab" onclick="switchTab('administrador')">
+                    <i class="fas fa-user-tie"></i> Administrador
+                </div>
+            </div>
+            
+            <!-- Estudiante Login Form -->
+            <div id="login-estudiante" class="login-form active">
+                <div id="message-estudiante" class="message-box"></div>
+                
+                <form onsubmit="return loginEstudiante(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> Nombre de Usuario o Correo</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="estudiante-user" placeholder="Ej: carlos.mendoza o carlos.mendoza@unitec.edu.ni" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-key"></i>
+                            <input type="password" id="estudiante-pass" placeholder="Ingresa tu contraseña" required>
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <a href="#" style="color: var(--unitec-accent); text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar sesión como Estudiante
+                    </button>
+                    
+                    <p class="register-link">
+                        ¿No tienes cuenta? <a href="#">Regístrate aquí</a>
+                    </p>
+                    
+                    <div class="test-credentials">
+                        <p><strong>Credenciales de prueba:</strong></p>
+                        <p>Usuario: carlos.mendoza</p>
+                        <p>Contraseña: sistemas123</p>
+                        <p class="note">(Para pruebas del sistema)</p>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Administrador Login Form -->
+            <div id="login-administrador" class="login-form">
+                <div id="message-administrador" class="message-box"></div>
+                
+                <form onsubmit="return loginAdministrador(event)">
+                    <div class="form-group">
+                        <label><i class="fas fa-id-card"></i> Usuario Administrador</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user-tie"></i>
+                            <input type="text" id="admin-user" placeholder="Ej: admin.jimenez" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Contraseña</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-key"></i>
+                            <input type="password" id="admin-pass" placeholder="Ingresa tu contraseña" required>
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <label class="remember-me">
+                            <input type="checkbox"> Recordarme
+                        </label>
+                        <a href="#" style="color: var(--unitec-accent); text-decoration: none;">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar sesión como Administrador
+                    </button>
+                    
+                    <div class="test-credentials">
+                        <p><strong>Credenciales de prueba:</strong></p>
+                        <p>Usuario: admin.jimenez</p>
+                        <p>Contraseña: admin123</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
